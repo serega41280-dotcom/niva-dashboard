@@ -7,8 +7,9 @@ partitions.csv скопирован из p4_board_demo (nvs / phy_init / factory
 CONFIG_IDF_TARGET="esp32p4" закреплён в defaults.
 Режим 1920x515@60 активен: EXPERIMENTAL_MODES=y, 1920x515_60HZ=y; 16MB flash, SPIRAM=y, custom partitions=y.
 Сборка успешна: build/sample_project.bin = 260768 байт (06.12.2026 01:37).
+LVGL + bsp_display_start подключены, smoke-тест скомпилирован (bin=736272 байт, LVGL 9.6.0).
 Открыто
-LVGL + bsp_display_start в main.c — не начато (в map только LOAD-архивы lvgl, bsp_display_start отсутствует).
+
 Прошивка и проверка на живом экране — BLOCKED до приезда платы.
 Чистка defaults от демо-мусора (PT_BTN_*, SD_TEST_*, AUDIO_TEST_*, LAN_TEST_*, USB_HOST_HUBS_*) — следующая фаза.
 Хвост flash после 0x410000 не размечен (storage/OTA — позже).
