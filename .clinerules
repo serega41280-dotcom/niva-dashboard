@@ -25,11 +25,14 @@
 - `idf.py flash` и `idf.py monitor` — только по моей прямой просьбе.
 - Если `idf.py` не распознана в терминале: сначала выполни `. 'D:\Espressif\frameworks\esp-idf-v5.5.5\export.ps1'` (dot-sourcing в PowerShell), затем повтори команду.
 - Если `export.ps1` падает из-за алиаса python (Windows Store): prepend `D:\Espressif\python_env\idf5.5_py3.11_env\Scripts` в `$Env:Path` ПЕРЕД активацией, затем повтори.
+- Не запускать интерактивные команды (`idf.py monitor`, `idf.py menuconfig`, `git rebase -i` и т.п.): терминал Cline не поддерживает интерактивный ввод — команда зависнет.
+- После команд сборки в PowerShell 5.1 проверять `$LASTEXITCODE` (успех = 0).
 
 ## Конфигурация
 - sdkconfig руками не править: только `idf.py menuconfig` или `sdkconfig.defaults`.
 - Таблицу разделов и Kconfig-опции менять только после обсуждения со мной.
 - Текущие ключевые значения (снимок sdkconfig от 2026-11-04): flash 2MB, `PARTITION_TABLE_SINGLE_APP` (`partitions_singleapp.csv`, offset 0x8000), CPU 400 МГц, `FREERTOS_HZ=100`, log level INFO, оптимизация `CONFIG_COMPILER_OPTIMIZATION_DEBUG` (debug-сборка).
+- Примечание: в базовом sdkconfig сейчас дефолт 2MB flash; при расширении проекта под ассеты LVGL согласовать со мной перевод на 16MB flash (реальный объём Olimex ESP32-P4-PC) и кастомную таблицу разделов.
 
 ## Код
 - Код приложения — в `main/`; новые модули — в `components/<имя>/` (CMakeLists.txt + include/).
@@ -47,6 +50,7 @@
 - clangd через `esp-clang` (`D:\Espressif\tools\esp-clang\...`), `compile-commands-dir` = `build/`; `.clangd` удаляет флаги `-f*`, `-m*`.
 - OpenOCD-конфиг отладчика: `board/esp32p4-builtin.cfg`.
 - Есть devcontainer ESP-IDF QEMU (`.devcontainer/`, образ `espressif/idf`) для симуляции без железа.
+- При работе с API ESP-IDF v5.5 (esp_lcd, MIPI-DSI, DMA2D, PPA) и LVGL v9 сначала запрашивать актуальную документацию через MCP context7; для сложных расчётов (тайминги HDMI, DMA/PSRAM буферы, архитектура) использовать MCP sequential-thinking.
 
 ## Проверка
 - После любых правок кода выполнить `idf.py build` и убедиться, что новых ошибок и предупреждений нет.
